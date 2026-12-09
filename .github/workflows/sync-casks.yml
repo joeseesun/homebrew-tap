@@ -19,13 +19,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
-    runs-on: macos-latest
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.dry_run.outputs.changed }}
+      summary: ${{ steps.dry_run.outputs.summary }}
     steps:
       - name: Checkout tap
         uses: actions/checkout@v4
 
-      - name: Sync cask versions and checksums
+      - name: Check upstream releases (dry-run)
+        id: dry_run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "${{ inputs.app }}" ]; then
+            python3 scripts/sync_casks.py --dry-run --app "${{ inputs.app }}"
+          else
+            python3 scripts/sync_casks.py --dry-run
+          fi
+
+  sync:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+
+      - name: Update cask versions and checksums
         id: sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -36,7 +61,7 @@ jobs:
             python3 scripts/sync_casks.py
           fi
 
-      - name: Verify tap style and syntax
+      - name: Verify tap style and audit
         if: steps.sync.outputs.changed == 'true'
         run: |
           TAP_DIR="$(brew --repository)/Library/Taps/joeseesun/homebrew-tap"

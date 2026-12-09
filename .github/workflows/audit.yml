@@ -15,6 +15,9 @@ on:
 jobs:
   audit:
     runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
     steps:
       - name: Checkout tap
         uses: actions/checkout@v4
