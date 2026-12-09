@@ -1,0 +1,30 @@
+name: Audit Casks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Casks/**"
+      - "scripts/**"
+      - ".github/workflows/audit.yml"
+  pull_request:
+    paths:
+      - "Casks/**"
+      - "scripts/**"
+
+jobs:
+  audit:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+
+      - name: Link tap and run Homebrew checks
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/joeseesun/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$PWD" "$TAP_DIR"
+          brew trust joeseesun/tap || true
+          brew style joeseesun/tap
+          brew audit --cask --tap joeseesun/tap

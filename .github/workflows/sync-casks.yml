@@ -1,0 +1,57 @@
+name: Sync Casks
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "Single cask token to sync (leave empty to sync all)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-casks
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+
+      - name: Sync cask versions and checksums
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "${{ inputs.app }}" ]; then
+            python3 scripts/sync_casks.py --app "${{ inputs.app }}"
+          else
+            python3 scripts/sync_casks.py
+          fi
+
+      - name: Verify tap style and syntax
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/joeseesun/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$PWD" "$TAP_DIR"
+          brew trust joeseesun/tap || true
+          brew style joeseesun/tap
+          brew audit --cask --tap joeseesun/tap
+
+      - name: Commit and push updated casks
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/*.rb
+          git commit -m "chore(casks): update ${{ steps.sync.outputs.summary }}"
+          git push origin HEAD:main
