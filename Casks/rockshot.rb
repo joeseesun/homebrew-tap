@@ -1,6 +1,6 @@
 cask "rockshot" do
-  version "2.9.8"
-  sha256 "4e70bf7fe776fe80a6a6d617447a421d4287f439cdd316ca6b95dc18edfb5d21"
+  version "2.9.9"
+  sha256 "50f7e151bb3486740726ede03f89eb4fef1e8fdad06398cc8b989327da0fe859"
 
   url "https://github.com/joeseesun/rockshot/releases/download/v#{version}/Rockshot-v#{version}.dmg"
   name "Rockshot"
