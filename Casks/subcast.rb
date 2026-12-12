@@ -1,9 +1,9 @@
 cask "subcast" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.3.25"
-  sha256 arm:   "4dcb65820b68a48c2b8994711aa46fcaa8773082a63e0fbb1e7794b40d5691cf",
-         intel: "682f897f8addc89707f545062dbba6d8421e758207e14383c7523e0c31e927c9"
+  version "0.3.26"
+  sha256 arm:   "9724c0fbd1c1c28ff24aa8aaa9162fb5466ada5dc7e1a2230300d3f220c1dfd9",
+         intel: "8d5359d17cb3c889ab734d6598558736f5e865e91e418415698625496d4dc1dc"
 
   url "https://github.com/joeseesun/subcast/releases/download/v#{version}/SubCast_#{version}_#{arch}.dmg"
   name "SubCast"

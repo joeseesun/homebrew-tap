@@ -1,9 +1,9 @@
 cask "capwise" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.3.25"
-  sha256 arm:   "b6036e06155b162a7dd633449e49761c6ba6899fb92282812cb791a9280252ec",
-         intel: "5e45d2e723c256f1dc1556f26f472e3b388ea6f9bbdc4a2c8558544c179ad106"
+  version "0.3.26"
+  sha256 arm:   "2cbe2bddaabdc7778de46d86f20dd4be60243e539b6b4f43a7d34ec332cbb79b",
+         intel: "fb8139e6d41bbfb0a2dee61108e616d65f32d1c4d1721f25cc3866de22652cc2"
 
   url "https://github.com/joeseesun/capwise/releases/download/v#{version}/Capwise_#{version}_#{arch}.app.tar.gz"
   name "Capwise"
