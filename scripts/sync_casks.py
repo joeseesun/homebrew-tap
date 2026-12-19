@@ -3,7 +3,7 @@
 [INPUT]: depends on Python 3 stdlib (argparse, hashlib, json, os, pathlib, re, sys, urllib.request); reads GitHub Releases API and Casks/*.rb
 [OUTPUT]: updates version and sha256 fields in Casks/*.rb and prints changed cask summaries
 [POS]: sole version-sync engine for scripts/; invoked by .github/workflows/sync-casks.yml and local release maintenance
-[PROTOCOL]: Update this header on change, then check GEMINI.md
+[PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
 from __future__ import annotations
@@ -26,6 +26,11 @@ CASKS_DIR = ROOT / "Casks"
 # Cask registry: token -> upstream repo & asset filename template(s)
 # ==============================================================================
 CASKS: Dict[str, Dict[str, object]] = {
+    "sip": {
+        "repo": "joeseesun/sip",
+        "arm": "Sip-{version}-macos-arm64.dmg",
+        "intel": "Sip-{version}-macos-x86_64.dmg",
+    },
     "rockshot": {
         "repo": "joeseesun/rockshot",
         "asset": "Rockshot-v{version}.dmg",

@@ -11,6 +11,7 @@ Official Homebrew Tap for macOS desktop apps built by Qiaomu ([@joeseesun](https
 brew tap joeseesun/tap
 
 # 2. 按需安装任意应用
+brew install --cask sip
 brew install --cask rockshot
 brew install --cask subcast
 brew install --cask capwise
@@ -32,6 +33,7 @@ brew install --cask joeseesun/tap/rockshot
 
 | Cask | 应用 | 架构 | 内置 CLI | 简介 | 官网 |
 |---|---|---|---|---|---|
+| `sip` | **细品 Sip** | Apple Silicon & Intel | — | RSS、播客、电子书与网页剪藏 | [sip.qiaomu.ai](https://sip.qiaomu.ai/) |
 | `rockshot` | **Rockshot** | Universal | `rockshot` | 截图、标注、录屏与剪贴板历史工作台 | [rockshot.qiaomu.ai](https://rockshot.qiaomu.ai/) |
 | `subcast` | **声渡 SubCast** | Apple Silicon & Intel | — | 海外播客与 YouTube 双语字幕、精读与 AI 问答 | [subcast.qiaomu.ai](https://subcast.qiaomu.ai/) |
 | `capwise` | **灵录 Capwise** | Apple Silicon & Intel | — | 免费开源 Mac 录屏与 AI 剪辑、双语字幕工作台 | [capwise.qiaomu.ai](https://capwise.qiaomu.ai/) |
