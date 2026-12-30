@@ -5,9 +5,9 @@
 cask "sip" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.5.14"
-  sha256 arm:   "b68883db28a6d23504a6ff3d76ba36b18ced8467ca9c9b22925968a62d78f35c",
-         intel: "34ff5317f609a0b8b4997643d5c2e9484f3e27bd67b375839d7f37fe3f003cd3"
+  version "0.5.15"
+  sha256 arm:   "67d3fb2a50c427dec3c5b011cb357102135b1f9a13fc9b3bdf35306d6065af81",
+         intel: "4d69249c0599d33764053580cde785d3a8f0d31246dac47eb418569d102e9aa9"
 
   url "https://github.com/joeseesun/sip/releases/download/v#{version}/Sip-#{version}-macos-#{arch}.dmg"
   name "Sip"
