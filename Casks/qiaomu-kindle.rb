@@ -1,9 +1,9 @@
 cask "qiaomu-kindle" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.17.3"
-  sha256 arm:   "ad260b2dfeedeb9e30b973c877f5c6a4f1d77e63bca00fa01c5eb6e393bf93bb",
-         intel: "2bd9a9dfb3e5223e75acd78975fb213ae909a971e8e453dffd0aa636f5b4a687"
+  version "1.17.4"
+  sha256 arm:   "9bd165431dab985f6e102bb54cabb022553f5104e67456d8ddb7a54b5f7c6480",
+         intel: "57e8ea51b91a6e1890dc8063094a0b1ec9dca728edad63ea9be4759984eb7056"
 
   url "https://github.com/joeseesun/kindle-push-macos/releases/download/v#{version}/KindlePush-#{version}-macos-#{arch}.dmg"
   name "Qiaomu Kindle Helper"
